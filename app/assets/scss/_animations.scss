@@ -1,0 +1,83 @@
+// Animations
+// All motion respects prefers-reduced-motion.
+
+@keyframes mr-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes mr-up {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+
+// Entrance animation classes
+.animate-fade {
+  animation: mr-fade 0.25s ease both;
+}
+
+.animate-up {
+  animation: mr-up 0.9s var(--ease-spring) both;
+}
+
+.animate-up-delay-1 { animation-delay: 0.08s; }
+.animate-up-delay-2 { animation-delay: 0.16s; }
+.animate-up-delay-3 { animation-delay: 0.24s; }
+
+// Scroll-triggered reveal
+.mr-reveal {
+  animation: mr-up 0.9s var(--ease-spring) both;
+
+  @supports (animation-timeline: view()) {
+    animation-timeline: view();
+    animation-range: entry 0% entry 52%;
+  }
+}
+
+// Respect reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade,
+  .animate-up,
+  .mr-reveal {
+    animation: none !important;
+  }
+}
+
+// Hover: image zoom (used on product cards, category tiles)
+.hover-zoom {
+  transition: transform var(--duration-slow) var(--ease-out);
+
+  .hover-zoom-trigger:hover & {
+    transform: scale(1.05);
+  }
+}
+
+.hover-zoom-lg {
+  transition: transform 1s var(--ease-out);
+
+  .hover-zoom-trigger:hover & {
+    transform: scale(1.07);
+  }
+}
+
+// Link underline animation
+.link-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}

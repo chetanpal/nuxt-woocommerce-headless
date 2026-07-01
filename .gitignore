@@ -1,0 +1,49 @@
+# ── Nuxt build outputs ──
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# ── Node ──
+node_modules
+
+# ── Environment & secrets ──
+.env
+.env.*
+!.env.example
+
+# ── Vercel ──
+.vercel
+
+# ── Logs ──
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Test results / coverage ──
+test-results
+playwright-report
+coverage
+*.test-results
+
+# ── OS files ──
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── IDE / Editor ──
+.idea
+.fleet
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# ── Debug / temp scripts ──
+test-*.mjs

@@ -1,0 +1,81 @@
+// Design Tokens
+// Single source of truth for all design values.
+// Change here → changes everywhere.
+
+:root {
+  // Palette
+  --paper: #F2EFE6;
+  --paper2: #EAE4D6;
+  --sand: #E7E1D2;
+  --ink: #1A1A15;
+  --muted: #6F6B60;
+  --accent: #1F4D3B;
+  --accent2: #2C6E54;
+  --line: #E1DBCD;
+  --card: #FAF8F2;
+
+  // Semantic aliases (easy to extend for dark mode later)
+  --bg-primary: var(--paper);
+  --bg-secondary: var(--paper2);
+  --bg-card: var(--card);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --border-color: var(--line);
+  --cta-primary: var(--accent);
+  --cta-hover: var(--ink);
+
+  // Typography
+  --font-display: 'Bodoni Moda', serif;
+  --font-body: 'Schibsted Grotesk', sans-serif;
+
+  // Layout
+  --max-width: 1480px;
+  --header-height: 72px;
+  --gutter: clamp(16px, 4vw, 44px);
+  --grid-gap: clamp(16px, 2vw, 30px);
+
+  // Widths
+  --cart-drawer-width: min(92vw, 440px);
+  --mobile-menu-width: min(82vw, 360px);
+
+  // Breakpoints (for reference — use $bp-* in SCSS)
+  --bp-mobile: 760px;
+
+  // Transitions
+  --ease-out: cubic-bezier(0.2, 0.65, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.45s;
+  --duration-slow: 0.9s;
+
+  // Z-index scale
+  --z-header: 40;
+  --z-mobile-menu: 60;
+  --z-cart-drawer: 70;
+  --z-toast: 80;
+  --z-modal: 90;
+}
+
+// SCSS breakpoint variables
+$bp-mobile: 760px;
+$bp-tablet: 1024px;
+$bp-desktop: 1280px;
+
+// SCSS mixins
+@mixin above-mobile {
+  @media (min-width: $bp-mobile) { @content; }
+}
+
+@mixin below-mobile {
+  @media (max-width: ($bp-mobile - 1px)) { @content; }
+}
+
+@mixin above-tablet {
+  @media (min-width: $bp-tablet) { @content; }
+}
+
+@mixin container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
